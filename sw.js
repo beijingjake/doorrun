@@ -1,6 +1,6 @@
 // Keeps the site working offline. Network first, so updates show straight away.
 // Bump CACHE when you change what's in ASSETS.
-const CACHE = "bj-v82";
+const CACHE = "bj-v83";
 // Fonts, character strokes and the drawings for Door Run are big and never change, so they stay from one update to the next and come straight
 // from the device. If one of those files ever does change, change this number too.
 const KEEP = "bj-keep-1";
@@ -11,6 +11,7 @@ const ASSETS = [
   "./count.js",
   "./drill/modules.js",
   "./drill/vendor/qrcode.min.js",
+  "./files.js",
   "./fonts.css",
   "./fonts/LICENCES.txt",
   "./fonts/display.woff2",
@@ -58,6 +59,8 @@ const ASSETS = [
   "./index.html",
   "./manifest.webmanifest",
   "./match.js",
+  "./quiz.js",
+  "./rivals.js",
   "./run-cast.js",
   "./run-data.js",
   "./run-scene.js",
