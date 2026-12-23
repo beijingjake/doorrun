@@ -6,9 +6,11 @@ const CACHE = "bj-v84";
 const KEEP = "bj-keep-1";
 const ASSETS = [
   "./",
+  "./account.html",
   "./account.js",
   "./class.js",
   "./count.js",
+  "./dash.css",
   "./drill/modules.js",
   "./drill/vendor/qrcode.min.js",
   "./files.js",
@@ -72,7 +74,8 @@ const ASSETS = [
   "./stats.js",
   "./style.css",
   "./supabase.js",
-  "./words.js"
+  "./words.js",
+  "./account"
 ];
 
 const kept = (path) => /\/(fonts|strokes|img\/run)\//.test(path);
