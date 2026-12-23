@@ -68,6 +68,7 @@ const ASSETS = [
   "./sound.js",
   "./stats.js",
   "./style.css",
+  "./supabase.js",
   "./words.js"
 ];
 
