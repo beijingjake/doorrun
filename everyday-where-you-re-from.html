@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>window.BJ_AT = "everyday-where-you-re-from"; if (!location.hash) history.replaceState(null, "", location.pathname + location.search + "#m=everyday-where-you-re-from")</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Door Run: Everyday Chinese: where you're from</title>
+<meta name="description" content="How many levels can you get before the tiger has you for dinner? Tap to run">
+<link rel="canonical" href="https://doorrun.io/everyday-where-you-re-from">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Door Run">
+<meta property="og:title" content="I challenge you to a race about everyday Chinese: where you're from">
+<meta property="og:description" content="How many levels can you get before the tiger has you for dinner? Tap to run">
+<meta property="og:url" content="https://doorrun.io/everyday-where-you-re-from">
+<meta property="og:image" content="https://doorrun.io/img/c/everyday-where-you-re-from-1.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Everyday Chinese: where you're from. I'm British Four doors: 你来自哪里 nǐ láizì nǎlǐ, 你是哪国人 nǐ shì nǎ guó rén, 你喜欢中国吗 nǐ xǐhuan Zhōngguó ma, 我是英国人 wǒ shì Yīngguó rén">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#cfdcfb">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Door Run">
+<link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css?v=89">
+<link rel="stylesheet" href="style.css?v=89">
+<script>window.BJ_HOME = "https://beijingjake.co.uk/"; window.BJ_ACCOUNT = "account"</script>
+<script src="fx.js?v=89"></script>
+<link rel="stylesheet" href="run.css?v=89">
+</head>
+<body class="dr">
+
+<main id="home">
+  <section class="hero" id="pic-box" aria-labelledby="dr-h">
+    <canvas id="pic-back" aria-hidden="true"></canvas><canvas id="pic" role="img" aria-label="A pig in a Chinese school tracksuit, running at four paper doors with a tiger right behind"></canvas>
+    <button class="ib menu-b" id="menu-b" type="button" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h16M4 12h16M4 17.500h16"/></svg></button>
+    <div class="ibs">
+      <button class="ib" id="info-b" type="button" aria-label="How to play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10.500V18"/><path d="M12 6v.1" class="dot"/></svg></button>
+      <button class="ib" id="snd-b" type="button" aria-label="Sound is on. Turn it off"></button>
+      <button class="ib" id="set-b" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.500" cy="7" r="2.400"/><circle cx="8.500" cy="17" r="2.400"/></svg></button>
+      <button class="ib who" id="who-b" type="button" aria-label="Choose your runner"></button>
+    </div>
+    <div class="hd">
+      <h1 id="dr-h" class="plaque"><span>Door Run</span></h1>
+      <a class="wd" href="https://beijingjake.co.uk/drill/">word driller</a>
+      <div class="copy"><p>The tiger chases, evade him with linguistic knowledge</p><p>Run through the correct door</p><p>Language strength denies the tiger's dinner</p></div>
+    </div>
+  </section>
+  <p class="msg bad" id="page-note" role="alert" hidden></p>
+  <nav class="gos" aria-label="Play">
+    <button class="st new" id="new-b" type="button"><span>I'm new</span></button>
+    <button class="st own" id="own-b" type="button"><span>Choose my doors</span></button>
+    <button class="st day" id="today-b" type="button"><span>Daily doors</span><i class="tagl" id="today-t">new</i></button>
+    <button class="st caps" id="geo-b" type="button"><span>Geography</span></button>
+  </nav>
+  <button class="tops" id="tops-b" type="button" aria-label="Leaderboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0ZM7 6H3.500c0 3 1.500 5 4 5M17 6h3.500c0 3-1.500 5-4 5M12 14v4M8 21h8M9.500 18h5"/></svg><span class="tops-l" id="tops-l">Leaderboard</span></button>
+  <button class="news" id="news" type="button" hidden></button>
+  <div class="lastline"><p class="under" id="under"></p><button class="codeb" id="code-b" type="button">Got a code?</button></div>
+</main>
+
+<div class="game" id="game" role="dialog" aria-modal="true" aria-labelledby="game-t" hidden>
+  <h2 class="vh" id="game-t">Door Run</h2>
+  <div class="stage" id="stage">
+    <canvas id="back" class="art" aria-hidden="true"></canvas><canvas id="field" class="art" aria-hidden="true"></canvas>
+    <svg id="ropes" aria-hidden="true" hidden></svg>
+    <div class="hud">
+      <button class="ib" id="quit" type="button" aria-label="Stop running"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <span class="hearts" id="hearts" role="img" aria-label="5 hearts"></span>
+      <b class="pts" id="pts" aria-hidden="true">0</b>
+      <button class="ib" id="mute" type="button" aria-label="Sound is on. Turn it off"></button>
+      <div class="pips" id="pips" role="img" aria-label="Eight doors to go"></div>
+    </div>
+    <div class="racers" id="racers" aria-hidden="true" hidden></div>
+    <div class="banner" id="banner" hidden><h2 id="q-h"></h2><div class="q-pic" id="q-pic" aria-hidden="true" hidden></div><div class="clock"><i id="clock"></i></div></div>
+    <div class="signs" id="signs" role="group" aria-labelledby="q-h" hidden></div>
+    <div class="claw" id="claw" aria-hidden="true" hidden><svg viewBox="0 0 200 200" preserveAspectRatio="none"><path d="M42 14C58 66 60 118 34 186"/><path d="M98 6C116 66 118 126 88 194"/><path d="M154 14C172 66 172 122 146 184"/></svg></div>
+    <p class="flash" id="flash" aria-hidden="true" hidden></p>
+    <p class="coach" id="coach" hidden></p>
+    <div class="wipe" id="wipe" aria-hidden="true"></div>
+    <div class="panel" id="panel" hidden></div>
+  </div>
+  <p class="vh" id="live" role="status"></p>
+</div>
+
+<script src="count.js?v=89"></script>
+<script src="sound.js?v=89"></script>
+<script src="run-cast.js?v=89"></script>
+<script src="run-world.js?v=89"></script>
+<script src="run-scene.js?v=89"></script>
+<script src="game-kit.js?v=89"></script>
+<script src="words.js?v=89"></script>
+<script src="run-data.js?v=89"></script>
+<script src="account.js?v=89"></script>
+<script src="class.js?v=89"></script>
+<script src="match.js?v=89"></script>
+<script src="friends.js?v=89"></script>
+<script src="rivals.js?v=89"></script>
+<script src="share.js?v=89"></script>
+<script src="run.js?v=89"></script>
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("./sw.js").catch(() => {});
+</script>
+<script>
+/* signed in on this device: the button says My account */
+try { if (localStorage.getItem("sb-cimcloobozftzyxacfjh-auth-token")) { document.documentElement.classList.add("in"); } } catch (e) {}
+/* child-friendly, or in a class for under-18s: no asking for money */
+try { if (localStorage.getItem("bj-clean") === "1" || (JSON.parse(localStorage.getItem("bj-class") || "{}").classes || []).some(c => c.under18)) document.documentElement.classList.add("clean"); } catch (e) {}
+</script>
+<!-- Analytics: Cloudflare Web Analytics, no cookies. Open any page with ?notrack once on a device to stop it being counted (?track undoes it) -->
+<script>(function () {
+  var off = false, said = "";
+  try {
+    var q = location.search;
+    if (/[?&]notrack(=|&|$)/.test(q)) { localStorage.setItem("bj-notrack", "1"); said = "This device is no longer counted in the site's analytics"; }
+    else if (/[?&]track(=|&|$)/.test(q)) { localStorage.removeItem("bj-notrack"); said = "This device is counted in the site's analytics again"; }
+    if (said && history.replaceState) history.replaceState(null, "", location.pathname + location.hash);
+    off = !!localStorage.getItem("bj-notrack");
+  } catch (e) {}
+  if (said) window.addEventListener("DOMContentLoaded", function () {
+    var n = document.createElement("div"); n.textContent = said; n.setAttribute("role", "status");
+    n.style.cssText = "position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:10000;padding:10px 16px;border-radius:12px;background:#1d2433;color:#e6e9f0;font:600 14px/1.4 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:90vw;text-align:center";
+    document.body.appendChild(n); setTimeout(function () { n.remove(); }, 5000);
+  });
+  if (off) return;
+  var s = document.createElement("script"); s.type = "module"; s.async = true; s.defer = true;
+  s.src = "https://static.cloudflareinsights.com/beacon.min.js?token=cad1da0b6ee5486d884798311cb6f6f6";
+  s.setAttribute("data-cf-beacon", '{"token": "cad1da0b6ee5486d884798311cb6f6f6"}');
+  document.head.appendChild(s);
+})();</script>
+<!-- End analytics -->
+</body>
+</html>
