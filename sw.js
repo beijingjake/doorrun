@@ -1,7 +1,7 @@
 // Keeps the site working offline. Network first, so updates show straight away.
 // Bump CACHE when you change what's in ASSETS.
-const CACHE = "bj-v86";
-// Fonts, character strokes and the drawings for Door Run are big and never change, so they stay from one update to the next and come straight
+const CACHE = "bj-v87";
+// Fonts, character strokes, flags and the drawings for Door Run are big and hardly ever change, so they stay from one update to the next and come straight
 // from the device. If one of those files ever does change, change this number too.
 const KEEP = "bj-keep-1";
 const ASSETS = [
@@ -42,6 +42,7 @@ const ASSETS = [
   "./friends.js",
   "./fx.js",
   "./game-kit.js",
+  "./geo.js",
   "./icons/apple-touch-icon.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
@@ -62,6 +63,7 @@ const ASSETS = [
   "./index.html",
   "./manifest.webmanifest",
   "./match.js",
+  "./outlines.js",
   "./quiz.js",
   "./rivals.js",
   "./run-cast.js",
@@ -79,7 +81,7 @@ const ASSETS = [
   "./account"
 ];
 
-const kept = (path) => /\/(fonts|strokes|img\/run)\//.test(path);
+const kept = (path) => /\/(fonts|strokes|img\/run|img\/flags)\//.test(path);   // flags aren't in the list above: each one's kept the first time somebody plays a level it's in
 
 // Cache each asset on its own: one missing file no longer breaks the whole install.
 self.addEventListener("install", (e) => {
